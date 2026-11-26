@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Retrieval-Augmented Generation (RAG) Architecture and Vector Databases</title>
+</head>
+<body>
+    <header>
+        <h1>Retrieval-Augmented Generation (RAG) Systems</h1>
+        <p><strong>Course Module:</strong> Enterprise Generative AI & Knowledge Retrieval</p>
+    </header>
+    <section>
+        <h2>1. The RAG Paradigm</h2>
+        <p>Large Language Models (LLMs) suffer from intrinsic knowledge boundaries: temporal training cutoff dates, inability to access private institutional repositories, and hallucination of non-existent facts. Retrieval-Augmented Generation (Lewis et al., 2020) solves these limitations by combining parametric memory (the LLM's pre-trained neural weights) with non-parametric memory (an external searchable vector index of enterprise documents).</p>
+    </section>
+    <section>
+        <h2>2. Standard RAG Processing Pipeline</h2>
+        <ol>
+            <li><strong>Document Ingestion:</strong> Parsing multi-format enterprise files (PDF, DOCX, TXT, HTML, Markdown).</li>
+            <li><strong>Chunking Strategy:</strong> Segmenting long documents into overlapping semantic chunks (e.g. 300-500 words with 50-word overlap) to preserve contextual boundaries.</li>
+            <li><strong>Embedding Generation:</strong> Transforming text passages into dense numerical vectors using models such as text-embedding-ada-002, sentence-transformers, or BGE embeddings.</li>
+            <li><strong>Vector Indexing:</strong> Storing high-dimensional vectors in specialized databases like ChromaDB, FAISS, Milvus, or Qdrant using Approximate Nearest Neighbor (ANN) indices like HNSW.</li>
+            <li><strong>Query Retrieval:</strong> Projecting user inquiries into embedding space and retrieving top-K most similar chunks using Cosine Similarity or Normalized Inner Product.</li>
+            <li><strong>Context Augmentation & Prompt Engineering:</strong> Injecting retrieved passages into a structured system prompt.</li>
+            <li><strong>Grounded Generation:</strong> LLM synthesizes an authoritative answer strictly citing the retrieved source context.</li>
+        </ol>
+    </section>
+    <section>
+        <h2>3. Hallucination Mitigation & Ethical AI</h2>
+        <p>Academic and enterprise RAG systems must implement strict grounding guardrails. If retrieved passages do not contain sufficient evidence to answer the query, the system must acknowledge informational gaps rather than hallucinating plausible yet false claims. Furthermore, compliance with data privacy regulations such as the Digital Personal Data Protection (DPDP) Act 2023 requires scrubbing personally identifiable information (PII) before vector indexing.</p>
+    </section>
+</body>
+</html>

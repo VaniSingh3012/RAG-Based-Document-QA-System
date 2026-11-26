@@ -1,0 +1,23 @@
+ACADEMIC COURSE MODULE: INTRODUCTION TO DEEP LEARNING & NEURAL NETWORKS
+Course Code: CS-701 | Academic Year: 2025-2026
+Instructor: Department of Computer Science & Engineering
+
+1. FOUNDATIONS OF ARTIFICIAL NEURAL NETWORKS
+An Artificial Neural Network (ANN) is a computational model inspired by biological nervous systems. It consists of interconnected processing units called artificial neurons or perceptrons organized into input, hidden, and output layers.
+Forward propagation computes output y_hat = f(W*x + b), where W represents weight matrices, x is the input feature vector, b is the bias parameter, and f is a non-linear activation function.
+Standard activation functions include:
+- Sigmoid: f(z) = 1 / (1 + exp(-z)), mapping inputs to (0, 1), often used in binary classification.
+- Rectified Linear Unit (ReLU): f(z) = max(0, z), addressing vanishing gradient problems in deep architectures.
+- Softmax: Used in multiclass classification to output probability distributions across K mutually exclusive classes.
+
+2. OPTIMIZATION AND BACKPROPAGATION
+Neural network training relies on the Backpropagation algorithm, which applies the mathematical chain rule of calculus to calculate partial derivatives of the loss function L with respect to every weight parameter dL/dW.
+Gradient Descent updates parameters iteratively: W = W - eta * (dL/dW), where eta denotes the learning rate hyperparameter.
+Modern optimizers like Adam (Adaptive Moment Estimation) dynamically calculate adaptive learning rates for each parameter using running exponential moving averages of past gradients (first moment) and squared gradients (second moment).
+
+3. REGULARIZATION TECHNIQUES
+To prevent overfitting on complex training corpora, deep learning systems employ:
+- Dropout: Randomly deactivating a fraction p of hidden units during each training iteration.
+- L2 Regularization (Weight Decay): Penalizing large weight magnitudes in the objective loss function.
+- Early Stopping: Halting training when validation loss stops improving over a predefined patience epoch threshold.
+- Batch Normalization: Normalizing layer activations across mini-batches to accelerate convergence and reduce internal covariate shift.
