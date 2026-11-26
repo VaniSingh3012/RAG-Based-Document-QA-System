@@ -34,31 +34,31 @@ This repository contains the complete implementation and all required submission
 ```mermaid
 flowchart TD
     subgraph Ingestion["1. Document Ingestion Pipeline"]
-        D1["PDF Textbooks"] --> DP["DocumentParser<br/>(pypdf, docx, bs4)"]
+        D1["PDF Textbooks"] --> DP["Document Parser (pypdf, docx, bs4)"]
         D2["Word Notes (.docx)"] --> DP
         D3["HTML Courseware"] --> DP
-        D4["Markdown & TXT"] --> DP
-        DP --> TC["Recursive Sliding Chunker<br/>(250 words, 40 overlap)"]
+        D4["Markdown and TXT"] --> DP
+        DP --> TC["Recursive Sliding Chunker (250 words, 40 overlap)"]
     end
 
     subgraph Indexing["2. Vector Indexing Tier"]
-        TC --> VR["VectorRetriever<br/>(TF-IDF & Dense Embeddings)"]
-        VR --> VDB[("Vector Store / Index<br/>(Inverted Index & Cosine Matcher)")]
+        TC --> VR["Vector Retriever (TF-IDF and Dense Embeddings)"]
+        VR --> VDB[("Vector Store (Inverted Index and Cosine Matcher)")]
     end
 
-    subgraph Query["3. Query & Retrieval Engine"]
-        UQ["Student Query"] --> QC["Query Intent Classifier<br/>(Analytical, Factual, Comparative, Procedural, Summarization)"]
+    subgraph Query["3. Query and Retrieval Engine"]
+        UQ["Student Query"] --> QC["Query Intent Classifier (5 Cognitive Tiers)"]
         UQ --> DMR["Dense Similarity Matcher"]
         VDB --> DMR
-        DMR --> TOPK["Top-K Relevant Passages<br/>(Similarity Score >= 0.52)"]
+        DMR --> TOPK["Top-K Relevant Passages (Threshold Score 0.52+)"]
     end
 
-    subgraph Generation["4. Grounded Synthesis & Guardrails"]
+    subgraph Generation["4. Grounded Synthesis and Guardrails"]
         TOPK --> PE["Prompt Engineering Engine"]
         QC --> PE
         PE --> GEN["Grounded Academic Synthesizer"]
-        GEN --> HG["Hallucination Filter<br/>& Citation Mapper"]
-        HG --> OUT["Final Answer + Citations [CHK0000X]<br/>+ RAGAS Quality Metrics & Latency"]
+        GEN --> HG["Hallucination Filter and Citation Mapper"]
+        HG --> OUT["Final Answer + Citations (CHK0000X) + RAGAS Metrics"]
     end
 ```
 
